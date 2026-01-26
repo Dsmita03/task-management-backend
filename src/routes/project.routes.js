@@ -8,14 +8,21 @@ import authMiddleware from "../middleware/auth.middleware.js";
 import validate from "../middleware/validate.middleware.js";
 import { projectValidator } from "../validators/project.validator.js";
 
- 
-
 const router = express.Router();
 
-router.post("/", authMiddleware, createProject);
-router.get("/", authMiddleware, getMyProjects);
-router.delete("/:id", authMiddleware, deleteProject);
-router.post("/", authMiddleware, projectValidator, validate, createProject);
+// Create project (protected + validated)
+router.post(
+  "/",
+  authMiddleware,
+  projectValidator,
+  validate,
+  createProject
+);
 
+// Get logged-in user's projects
+router.get("/", authMiddleware, getMyProjects);
+
+// Delete project (only owner)
+router.delete("/:id", authMiddleware, deleteProject);
 
 export default router;

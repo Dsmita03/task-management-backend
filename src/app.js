@@ -14,7 +14,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use(errorHandler);
+ 
 
 app.get("/", (req, res) => {
   res.send("Task Management Backend Running");
@@ -23,6 +23,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api", taskRoutes);
+app.use(errorHandler);
 
 
 const PORT = process.env.PORT || 5001;
